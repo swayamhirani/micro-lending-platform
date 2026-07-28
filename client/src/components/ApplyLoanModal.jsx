@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function ApplyLoanModal({ isOpen, onClose, initialAmount = 5000, initialTenure = 12 }) {
   const [amount, setAmount] = useState(initialAmount);
@@ -7,6 +7,17 @@ export default function ApplyLoanModal({ isOpen, onClose, initialAmount = 5000, 
   const [title, setTitle] = useState('');
   const [purpose, setPurpose] = useState('');
   const [submitted, setSubmitted] = useState(false);
+
+  // Sync state when modal opens with new props
+  useEffect(() => {
+    if (isOpen) {
+      setAmount(initialAmount);
+      setTenure(initialTenure);
+      setTitle('');
+      setPurpose('');
+      setSubmitted(false);
+    }
+  }, [isOpen, initialAmount, initialTenure]);
 
   if (!isOpen) return null;
 
@@ -20,7 +31,11 @@ export default function ApplyLoanModal({ isOpen, onClose, initialAmount = 5000, 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-950/60 backdrop-blur-sm animate-fade-in">
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-950/60 backdrop-blur-sm animate-fade-in"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
+    >
       <div className="glass max-w-xl w-full rounded-3xl p-6 sm:p-8 border border-surface-200 dark:border-surface-800 shadow-2xl relative">
         
         {/* Close Button */}

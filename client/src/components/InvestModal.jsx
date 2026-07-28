@@ -1,8 +1,15 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function InvestModal({ loan, isOpen, onClose }) {
   const [pledgeAmount, setPledgeAmount] = useState(250);
   const [confirmed, setConfirmed] = useState(false);
+
+  useEffect(() => {
+    if (isOpen && loan) {
+      setPledgeAmount(Math.min(250, loan.amountNeeded - loan.amountFunded));
+      setConfirmed(false);
+    }
+  }, [isOpen, loan]);
 
   if (!isOpen || !loan) return null;
 
@@ -20,7 +27,11 @@ export default function InvestModal({ loan, isOpen, onClose }) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-950/60 backdrop-blur-sm animate-fade-in">
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-surface-950/60 backdrop-blur-sm animate-fade-in"
+      onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+      onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
+    >
       <div className="glass max-w-lg w-full rounded-3xl p-6 sm:p-8 border border-surface-200 dark:border-surface-800 shadow-2xl relative">
         
         <button

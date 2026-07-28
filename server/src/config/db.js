@@ -1,7 +1,7 @@
 import mongoose from 'mongoose';
 import env from './env.js';
 
-const logger = console;
+import logger from '../utils/logger.js';
 
 mongoose.set('strictQuery', false);
 
